@@ -1,8 +1,29 @@
 # The Supermarket Test Design Kata
 
+This is a fork showing how to refactor the tests without using a test fixture (`@BeforeEach`). The "setup" logic is instead contained in static methods (with parameters).
+
+As well as not requiring any special test framework features, the result ends up having more declarative test methods, e.g.
+
+```java
+    @Test
+    public void buyTwoGetOneFree() {
+        var quantities = Map.of(toothbrush, 3.0);
+        var prices = Map.of(toothbrush, 0.99);
+        var offers = Map.of(toothbrush, SpecialOffer.threeForTwo());
+    
+        var receipt = checkout(prices, offers, quantities);
+    
+        assertEquals(1.98, receipt.getTotalPrice(), 0.01);
+    }
+```
+
+where `checkout` is the work horse for the four tests in the current test suite.
+
+## Original README
+
 This is a variation of a kata described in https://github.com/emilybache/SupermarketReceipt-Refactoring-Kata. The aim is to introduce a test fixture to avoid code duplication in the arrange parts of the existing unit tests.
 
-## The Supermarket receipt code
+### The Supermarket receipt code
 
 The supermarket has a catalog with different types of products (rice, apples, milk, toothbrushes,...). Each product has a price, and the total price of the shopping cart is the total of all the prices of the items. You get a receipt that details the items you've bought, the total price and any discounts that were applied.
 
@@ -13,7 +34,7 @@ The supermarket runs special deals, e.g.
  - Five tubes of toothpaste for €7.49, normal price €1.79
  - Two boxes of cherry tomatoes for €0.99, normal price €0.69 per box.
 
-## The existing test cases
+### The existing test cases
 
 There are four test cases that all use the following pattern:
 * Populate the supermarket catalog with products.
@@ -22,7 +43,6 @@ There are four test cases that all use the following pattern:
 * Ask the teller to produce a receipt when providing it with the cart.
 * Assert that the price on the receipt is correct.
 
-## Introduce a test fixture
+### Introduce a test fixture
 
 The arrange parts of the existing test contain duplicated code. Get rid of the duplicated code by introducing a test fixture.
-

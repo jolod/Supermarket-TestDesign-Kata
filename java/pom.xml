@@ -12,7 +12,6 @@
         <junit.jupiter.version>5.9.2</junit.jupiter.version>
     </properties>
 
-
     <dependencies>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
@@ -32,12 +31,8 @@
             <version>${junit.jupiter.version}</version>
             <scope>test</scope>
         </dependency>
-        <dependency>
-            <groupId>com.approvaltests</groupId>
-            <artifactId>approvaltests</artifactId>
-            <version>18.5.0</version>
-        </dependency>
     </dependencies>
+
     <build>
         <plugins>
             <plugin>
@@ -51,5 +46,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>
